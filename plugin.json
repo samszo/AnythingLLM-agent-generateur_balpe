@@ -1,0 +1,43 @@
+{
+  "active": true,
+  "hubId": "generateur_balpe",
+  "name": "Generateur Balpe",
+  "schema": "skill-1.0.0",
+  "version": "1.0.0",
+  "description": "Use for generate text with Balpe Generator",
+  "author": "@samszo",
+  "author_url": "https://github.com/samszo",
+  "license": "MIT",
+  "setup_args": {
+    "getUrl": {
+      "type": "string",
+      "required": true,
+      "input": {
+        "type": "text",
+        "placeholder": "https://artnum.univ-paris8.fr/omkGen/s/balpien/page/ajax?json=1&helper=generate&idConcept=",
+        "hint": "The URL to send the request to"
+      },
+      "value": "https://artnum.univ-paris8.fr/omkGen/s/balpien/page/ajax?json=1&helper=generate&idConcept="
+    }
+  },
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "idConcept": {
+        "description": "Concept identifier",
+        "type": "string"
+      }
+    }
+  },
+  "examples": [
+    {
+      "prompt": "Génére un nom d'étudiant",
+      "call": "{\"idConcept\": \"596746\"}"
+    },
+    {
+      "prompt": "Génére une phrase mémorielle",
+      "call": "{\"idConcept\": \"596755\"}"
+    }
+  ],
+  "imported": true
+}
